@@ -1,0 +1,444 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Schwedisch Exklusiv v2.9.7</title>
+    <style>
+        :root { 
+            --se-blue: #006aa7; 
+            --se-gold: #fecc00; 
+            --se-white: #FFFFFF;
+            --btn-height: 38px; 
+        }
+        body {
+            background: #000;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            min-height: 100vh; margin: 0; font-family: 'Arial', sans-serif;
+        }
+        .app-container {
+            width: 320px; 
+            max-width: 95vw;
+            margin-top: 18px; 
+            background: radial-gradient(circle at center, #001f3f 0%, #000 100%);
+            border: 4px solid var(--se-gold); border-radius: 60px; overflow: hidden;
+            display: flex; flex-direction: column; padding-top: 15px; padding-bottom: 25px;
+            box-shadow: 0 15px 50px rgba(0, 0, 0, 0.9), 0 0 20px rgba(254, 204, 0, 0.2);
+        }
+        header { text-align: center; position: relative; padding-bottom: 5px; }
+        .flag-l, .flag-r { position: absolute; top: 15px; font-size: 1.4em; }
+        .flag-l { left: 30px; } .flag-r { right: 30px; }
+        
+        header h1 { color: var(--se-white); margin: 0; font-size: 1.6em; text-transform: uppercase; letter-spacing: 2px; }
+        .sub-header { color: var(--se-gold); font-size: 0.8em; text-transform: uppercase; font-weight: bold; }
+        .version-info { color: var(--se-white); font-size: 0.65em; opacity: 0.5; margin-bottom: 10px; }
+
+        .divider { 
+            width: 65%; height: 2px; 
+            background: linear-gradient(90deg, var(--se-blue), var(--se-gold), var(--se-blue)); 
+            margin: 5px auto 15px auto; 
+        }
+
+        .menu-grid { 
+            display: grid; 
+            grid-template-columns: repeat(3, 1fr); 
+            gap: 6px; 
+            padding: 0 15px 15px 15px; 
+        }
+        .premium-btn {
+            background: rgba(255,255,255,0.05); color: var(--se-white); border: 1px solid var(--se-blue);
+            height: var(--btn-height); font-size: 0.65em; font-weight: bold; border-radius: 8px; cursor: pointer; text-transform: uppercase;
+            display: flex; align-items: center; justify-content: center; text-align: center;
+            transition: all 0.2s;
+        }
+        .premium-btn:active { transform: scale(0.95); background: var(--se-blue); }
+
+        .flashcard {
+            width: 280px; height: 160px; background: linear-gradient(145deg, #111, #000);
+            border: 2px solid var(--se-white); border-radius: 35px; margin: 10px auto;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; cursor: pointer; position: relative;
+        }
+        .category-label { position: absolute; top: 12px; left: 20px; color: var(--se-gold); font-size: 0.55em; letter-spacing: 1px; font-weight: bold; text-transform: uppercase; }
+        #phrase-sv { font-size: 1.25em; color: var(--se-white); font-weight: bold; margin-bottom: 2px; padding: 0 10px; }
+        #phrase-phonetic { font-size: 0.75em; color: var(--se-gold); opacity: 0.9; font-style: italic; margin-bottom: 6px; }
+        #phrase-de { font-size: 0.9em; color: #fff; opacity: 0.6; }
+        .card-counter-inside { position: absolute; bottom: 12px; right: 25px; color: var(--se-white); font-size: 0.65em; font-weight: bold; }
+
+        .controls { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; padding: 5px 35px; }
+        .ctrl-btn {
+            background: #000; color: var(--se-white); border: 1px solid var(--se-gold); height: var(--btn-height);
+            border-radius: 15px; font-weight: bold; cursor: pointer; font-size: 0.65em; text-transform: uppercase;
+        }
+        .play-btn { background: var(--se-blue); color: #fff; border: none; }
+        
+        .menu-footer {
+            width: 180px; margin: 25px auto 5px auto; background: var(--se-gold); color: #000;
+            height: 38px; display: flex; justify-content: center; align-items: center;
+            font-weight: 900; border-radius: 20px; cursor: pointer; text-transform: uppercase; font-size: 0.8em;
+            transition: 0.3s;
+        }
+        .menu-footer:active { transform: scale(0.9) rotateX(20deg); }
+        .outer-footer { margin: 15px 0 30px 0; color: var(--se-blue); font-size: 0.75em; font-weight: bold; }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="flag-l">🇸🇪</div>
+        <h1>Schwedisch</h1>
+        <div class="flag-r">🇸🇪</div>
+        <div class="sub-header">Premium Edition</div>
+        <div class="version-info">Version 2.9.7.</div>
+        <div class="divider"></div>
+    </header>
+
+    <div class="menu-grid">
+       
+        <button class="premium-btn" onclick="setCategory('basis')">Basis</button>
+        <button class="premium-btn" onclick="setCategory('alltag')">Alltag</button>        
+        <button class="premium-btn" onclick="setCategory('reise')">Reise</button>
+        
+        <button class="premium-btn" onclick="setCategory('gastro')">Gastro</button>
+        <button class="premium-btn" onclick="setCategory('fragen')">Fragen</button>
+        <button class="premium-btn" onclick="setCategory('a1')">A1 Level</button>
+        
+        <button class="premium-btn" onclick="setCategory('idioms')">Idiome</button>
+        <button class="premium-btn" onclick="setCategory('a2')">A2 Level</button> 
+        <button class="premium-btn" onclick="setCategory('zahlen')" style="border-color: var(--se-gold);">Zahlen</button> 
+    </div>
+
+    <div class="flashcard" onclick="nextCardWithAudio()">
+        <div class="category-label" id="cat-label">VÄLKOMMEN</div>
+        <div id="phrase-sv">Är du redo?</div>
+        <div id="phrase-phonetic">[är dü ree-do]</div>
+        <div id="phrase-de">Bist du bereit?</div>
+        <div class="card-counter-inside" id="counter">1 / 1</div>
+    </div>
+
+    <div class="controls">
+        <button class="ctrl-btn" onclick="prevCard()">Zurück</button>
+        <button class="ctrl-btn play-btn" onclick="speak()">Hören</button>
+        <button class="ctrl-btn" onclick="nextCardWithAudio()">Vor</button>
+    </div>
+
+    <div class="menu-footer" onclick="setCategory('basis')">Starttaste</div>
+</div>
+
+<div class="outer-footer">(c) 2026 Premium LernApp v. 2.9.7</div>
+
+<script>
+    const data = {
+        alltag: [ 
+            {sv: "Jag har bråttom", ph: "[jaa har brott-om]", de: "Ich habe es eilig"},
+            {sv: "Jag har tid", ph: "[jaa har teed]", de: "Ich habe Zeit"},
+            {sv: "Vänta en minut", ph: "[ven-ta en mi-nööt]", de: "Warte eine Minute"},
+            {sv: "Kan jag hjälpa till?", ph: "[kan jaa jel-pa till]", de: "Kann ich helfen?"},
+            {sv: "Allt är lugnt", ph: "[allt är lüngt]", de: "Alles in Ordnung"},
+            {sv: "Jag är trött", ph: "[jaa är trött]", de: "Ich bin müde"},
+            {sv: "Jag vet inte", ph: "[jaa veet in-te]", de: "Ich weiß es nicht"},
+            {sv: "Verkligen?", ph: "[värk-li-gen]", de: "Wirklich?"},
+            {sv: "Självklart", ph: "[schelv-klaart]", de: "Natürlich"},
+            {sv: "Tyvärr", ph: "[tü-vär]", de: "Leider"},
+            {sv: "Läget?", ph: "[lay-get]", de: "Was geht? (Slang)"},
+            {sv: "Inget särskilt", ph: "[ing-et sär-schilt]", de: "Nichts Besonderes"},
+            {sv: "Jag går hem", ph: "[jaa goor hem]", de: "Ich gehe nach Hause"},
+            {sv: "Jag ska handla", ph: "[jaa ska hand-la]", de: "Ich gehe einkaufen"},
+            {sv: "Vad gör du?", ph: "[vaa jör dü]", de: "Was machst du?"},
+            {sv: "Jag arbetar", ph: "[jaa ar-bey-tar]", de: "Ich arbeite"},
+            {sv: "Har du tid idag?", ph: "[har dü teed ee-dag]", de: "Hast du heute Zeit?"},
+            {sv: "Kanske", ph: "[kan-sche]", de: "Vielleicht"},
+            {sv: "Som tur är", ph: "[som tüür är]", de: "Glücklicherweise"},
+            {sv: "Du har rätt", ph: "[dü har rett]", de: "Du hast recht"},
+            {sv: "Det gör inget", ph: "[det jör ing-et]", de: "Kein Problem / Macht nichts"},
+            {sv: "Jag har tråkigt", ph: "[jaa har troo-kigt]", de: "Ich langweile mich"},
+            {sv: "Vi ses senare", ph: "[vee sees say-na-re]", de: "Wir sehen uns später"},
+            {sv: "Vad hände?", ph: "[vaa hen-de]", de: "Was ist passiert?"},
+            {sv: "Ta hand om dig", ph: "[taa hand om dey]", de: "Pass auf dich auf"},
+            {sv: "Jättebra", ph: "[yet-te-braa]", de: "Großartig"},
+            {sv: "Skriv till mig", ph: "[skreev till mey]", de: "Schreib mir"},
+            {sv: "Ring mig", ph: "[ring mey]", de: "Ruf mich an"},
+            {sv: "Jag letar efter något", ph: "[jaa lee-tar ef-ter noo-got]", de: "Ich suche etwas"},
+            {sv: "Jag har gått vilse", ph: "[jaa har gott vil-se]", de: "Ich habe mich verirrt"}
+        ],
+        basis: [ 
+            {sv: "Vem?", ph: "[vem]", de: "Wer?"},
+            {sv: "Vad?", ph: "[vaa]", de: "Was?"},
+            {sv: "Var?", ph: "[vaar]", de: "Wo?"},
+            {sv: "När?", ph: "[när]", de: "Wann?"},
+            {sv: "Hur?", ph: "[hüür]", de: "Wie?"},
+            {sv: "Varför?", ph: "[vaar-för]", de: "Warum?"},
+            {sv: "Hur mycket?", ph: "[hüür mück-e]", de: "Wie viel?"},
+            {sv: "Vart?", ph: "[vart]", de: "Wohin?"},
+            {sv: "Varifrån?", ph: "[vaa-ree-froon]", de: "Woher?"},
+            {sv: "Vilken?", ph: "[vil-ken]", de: "Welches?"},
+            {sv: "Här", ph: "[här]", de: "Hier"},
+            {sv: "Där", ph: "[där]", de: "Dort"},
+            {sv: "Nu", ph: "[nü]", de: "Jetzt"},
+            {sv: "Senare", ph: "[say-na-re]", de: "Später"},
+            {sv: "Idag", ph: "[ee-dag]", de: "Heute"},
+            {sv: "Imorgon", ph: "[ee-mor-on]", de: "Morgen"},
+            {sv: "Igår", ph: "[ee-goor]", de: "Gestern"},
+            {sv: "Alla", ph: "[al-la]", de: "Alle / Jeder"},
+            {sv: "Ingen", ph: "[ing-en]", de: "Niemand"},
+            {sv: "Något", ph: "[noo-got]", de: "Etwas"},
+            {sv: "Inget", ph: "[ing-et]", de: "Nichts"},
+            {sv: "Mycket", ph: "[mück-e]", de: "Viel"},
+            {sv: "Lite", ph: "[lee-te]", de: "Wenig"},
+            {sv: "Stor", ph: "[stoor]", de: "Groß"},
+            {sv: "Liten", ph: "[lee-ten]", de: "Klein"},
+            {sv: "Bra", ph: "[braa]", de: "Gut"},
+            {sv: "Dålig", ph: "[doo-lig]", de: "Schlecht"},
+            {sv: "Ny", ph: "[nüü]", de: "Neu"},
+            {sv: "Gammal", ph: "[gam-mal]", de: "Alt"},
+            {sv: "Fin", ph: "[feen]", de: "Schön"}
+        ],
+        reise: [ 
+            {sv: "Var är utgången?", ph: "[vaar är üüt-gong-en]", de: "Wo ist der Ausgang?"},
+            {sv: "Var är toaletten?", ph: "[vaar är toa-let-ten]", de: "Wo ist die Toilette?"},
+            {sv: "Se upp!", ph: "[see üpp]", de: "Achtung / Pass auf!"},
+            {sv: "Var är tågstationen?", ph: "[vaar är toog-sta-shoo-nen]", de: "Wo ist der Bahnhof?"},
+            {sv: "En biljett, tack", ph: "[en bil-jett tack]", de: "Ich möchte eine Fahrkarte"},
+            {sv: "Tidtabell", ph: "[teed-ta-bell]", de: "Fahrplan"},
+            {sv: "Tåget är försenat", ph: "[too-get är för-say-nat]", de: "Der Zug hat Verspätung"},
+            {sv: "Platsbiljett", ph: "[plats-bil-jett]", de: "Sitzplatzreservierung"},
+            {sv: "Var kan jag parkera?", ph: "[vaar kan jaa par-kay-ra]", de: "Wo kann ich parken?"},
+            {sv: "Bensinstation", ph: "[ben-seen-sta-shoon]", de: "Tankstelle"},
+            {sv: "Hjälp!", ph: "[yelp]", de: "Hilfe!"},
+            {sv: "Sjukhus", ph: "[schüü-küüs]", de: "Krankenhaus"},
+            {sv: "Polis", ph: "[po-lees]", de: "Polizei"},
+            {sv: "Apotek", ph: "[a-po-teek]", de: "Apotheke"},
+            {sv: "Var finns en uttagsautomat?", ph: "[vaar finns en üüt-tags-au-to-maat]", de: "Wo ist ein Geldautomat?"},
+            {sv: "Karta", ph: "[kar-ta]", de: "Karte"},
+            {sv: "Är det långt borta?", ph: "[är det longt bor-ta]", de: "Ist es weit?"},
+            {sv: "Det är nära", ph: "[det är nä-ra]", de: "Es ist nah"},
+            {sv: "Gå rakt fram", ph: "[goo rakt fram]", de: "Geh geradeaus"},
+            {sv: "Sväng till vänster", ph: "[sveng till ven-ster]", de: "Bieg links ab"},
+            {sv: "Sväng till höger", ph: "[sveng till hö-ger]", de: "Bieg rechts ab"},
+            {sv: "Gata", ph: "[gaa-ta]", de: "Straße"},
+            {sv: "Centrum", ph: "[sen-trüm]", de: "Stadtzentrum"},
+            {sv: "Flygplats", ph: "[flüyg-plats]", de: "Flughafen"},
+            {sv: "Hotell", ph: "[ho-tell]", de: "Hotel"},
+            {sv: "Finns det lediga rum?", ph: "[finns det lee-dee-ga rüm]", de: "Gibt es ein freies Zimmer?"},
+            {sv: "Pass", ph: "[pass]", de: "Reisepass"},
+            {sv: "Resväska", ph: "[rayse-ves-ka]", de: "Koffer"},
+            {sv: "Försening", ph: "[för-say-ning]", de: "Verspätung"},
+            {sv: "Väntsal", ph: "[vent-saal]", de: "Wartesaal"}
+        ],
+        gastro: [
+            {sv: "Smaklig måltid!", ph: "[smak-lig mool-teed]", de: "Guten Appetit!"},
+            {sv: "Notan, tack", ph: "[noo-tan tack]", de: "Die Rechnung bitte"},
+            {sv: "Jättegott", ph: "[yet-te-gott]", de: "Sehr lecker"},
+            {sv: "Jag är hungrig", ph: "[jaa är hüng-rig]", de: "Ich habe Hunger"},
+            {sv: "Jag är törstig", ph: "[jaa är törsh-tig]", de: "Ich habe Durst"},
+            {sv: "Ett bord för två, tack", ph: "[ett boord för tvoo tack]", de: "Ich möchte einen Tisch"},
+            {sv: "Meny", ph: "[me-nüü]", de: "Speisekarte"},
+            {sv: "Jag vill dricka något", ph: "[jaa vill drik-ka noo-got]", de: "Ich möchte etwas trinken"},
+            {sv: "Vatten", ph: "[vat-ten]", de: "Wasser"},
+            {sv: "Öl", ph: "[ööl]", de: "Bier"},
+            {sv: "Vin", ph: "[veen]", de: "Wein"},
+            {sv: "Kaffe", ph: "[kaf-fe]", de: "Kaffee"},
+            {sv: "Med mjölk och socker", ph: "[meed mjölk ok sok-ker]", de: "Mit Milch und Zucker"},
+            {sv: "Te", ph: "[te]", de: "Tee"},
+            {sv: "Frukost", ph: "[frü-kost]", de: "Frühstück"},
+            {sv: "Lunch", ph: "[luntsh]", de: "Mittagessen"},
+            {sv: "Middag", ph: "[mid-dag]", de: "Abendessen"},
+            {sv: "Kött", ph: "[chött]", de: "Fleisch"},
+            {sv: "Fisk", ph: "[fisk]", de: "Fisch"},
+            {sv: "Grönsaker", ph: "[grön-saa-ker]", de: "Gemüse"},
+            {sv: "Frukt", ph: "[frükt]", de: "Obst"},
+            {sv: "Bröd", ph: "[brööd]", de: "Brot"},
+            {sv: "Salt", ph: "[salt]", de: "Salz"},
+            {sv: "Peppar", ph: "[pep-par]", de: "Pfeffer"},
+            {sv: "Är det starkt?", ph: "[är det starkt]", de: "Ist es scharf?"},
+            {sv: "Vegetariskt", ph: "[ve-ge-taa-riskt]", de: "Vegetarisch"},
+            {sv: "Jag är allergisk", ph: "[jaa är al-lär-gisk]", de: "Ich habe eine Allergie"},
+            {sv: "Ett glas", ph: "[ett glaas]", de: "Glas"},
+            {sv: "En tallrik", ph: "[en tal-lrik]", de: "Teller"},
+            {sv: "Skål!", ph: "[skool]", de: "Prost / Gesundheit!"}
+        ],
+        fragen: [
+            {sv: "Vad heter du?", ph: "[vaa hay-ter dü]", de: "Wie heißt du?"},
+            {sv: "Vad kostar det?", ph: "[vaa kos-tar det]", de: "Wie viel kostet das?"},
+            {sv: "Hur mycket är klockan?", ph: "[hüür mück-e är klok-kan]", de: "Wie spät ist es?"},
+            {sv: "Var bor du?", ph: "[vaar boor dü]", de: "Wo wohnst du?"},
+            {sv: "Vad sa du?", ph: "[vaa saa dü]", de: "Was hast du gesagt?"},
+            {sv: "Kan du hjälpa mig?", ph: "[kan dü yel-pa mey]", de: "Würdest du helfen?"},
+            {sv: "Vet du var... är?", ph: "[veet dü vaar är]", de: "Weißt du, wo ... ist?"},
+            {sv: "Pratar du engelska?", ph: "[praa-tar dü eng-el-ska]", de: "Sprichst du Englisch?"},
+            {sv: "Vad är ditt nummer?", ph: "[vaa är ditt nüm-mer]", de: "Was ist deine Nummer?"},
+            {sv: "Var är närmaste butik?", ph: "[vaar är när-mas-te bü-teek]", de: "Wo ist der nächste Laden?"},
+            {sv: "Hur är vädret?", ph: "[hüür är vee-dret]", de: "Wie ist das Wetter?"},
+            {sv: "Kan vi gå?", ph: "[kan vee goo]", de: "Können wir gehen?"},
+            {sv: "Är du klar?", ph: "[är dü klaar]", de: "Bist du fertig?"},
+            {sv: "Vad är det här?", ph: "[vaa är det här]", de: "Was ist das?"},
+            {sv: "Vem är det?", ph: "[vem är det]", de: "Wer ist das?"},
+            {sv: "Vilken är bäst?", ph: "[vil-ken är best]", de: "Welches ist besser?"},
+            {sv: "Hur mår du?", ph: "[hüür moor dü]", de: "Wie fühlst du dich?"},
+            {sv: "Gillar du det?", ph: "[jil-lar dü det]", de: "Magst du es?"},
+            {sv: "Vill du dricka något?", ph: "[vill dü drik-ka noo-got]", de: "Willst du was trinken?"},
+            {sv: "När ses vi?", ph: "[när sees vee]", de: "Wann treffen wir uns?"},
+            {sv: "Var ses vi?", ph: "[vaar sees vee]", de: "Wo treffen wir uns?"},
+            {sv: "Kan du hjälpa?", ph: "[kan dü yel-pa]", de: "Kannst du helfen?"},
+            {sv: "Vad tycker du?", ph: "[vaa tück-er dü]", de: "Wie gefällt es dir?"},
+            {sv: "Vad är problemet?", ph: "[vaa är pro-blee-met]", de: "Was ist das Problem?"},
+            {sv: "Skojar du?", ph: "[skoy-ar dü]", de: "Scherzt du?"},
+            {sv: "Är du säker?", ph: "[är dü say-ker]", de: "Bist du sicher?"},
+            {sv: "Kan du upprepa det?", ph: "[kan dü üpp-ray-pa det]", de: "Könntest du das wiederholen?"},
+            {sv: "Kan du skriva ner det?", ph: "[kan dü skree-va nayr det]", de: "Könntest du es aufschreiben?"},
+            {sv: "Vad rekommenderar du?", ph: "[vaa re-kom-men-day-rar dü]", de: "Was empfiehlst du?"},
+            {sv: "När öppnar de?", ph: "[när öpp-nar de]", de: "Wann öffnen sie?"}
+        ],
+        a1: [
+            {sv: "Jag pluggar", ph: "[jaa plüg-gar]", de: "Ich lerne"},
+            {sv: "Jag gillar det", ph: "[jaa jil-lar det]", de: "Ich liebe es / mag es"},
+            {sv: "Jag läser", ph: "[jaa lay-ser]", de: "Ich lese"},
+            {sv: "Jag skriver", ph: "[jaa skree-ver]", de: "Ich schreibe"},
+            {sv: "Jag sover", ph: "[jaa soo-ver]", de: "Ich schlafe"},
+            {sv: "Jag äter", ph: "[jaa ay-ter]", de: "Ich esse"},
+            {sv: "Jag dricker", ph: "[jaa drik-ker]", de: "Ich trinke"},
+            {sv: "Jag går", ph: "[jaa goor]", de: "Ich gehe"},
+            {sv: "Jag kommer", ph: "[jaa kom-mer]", de: "Ich komme"},
+            {sv: "Jag ser", ph: "[jaa seer]", de: "Ich sehe"},
+            {sv: "Jag hör", ph: "[jaa höör]", de: "Ich höre"},
+            {sv: "Jag gör", ph: "[jaa jöör]", de: "Ich mache"},
+            {sv: "Jag är", ph: "[jaa är]", de: "Ich bin"},
+            {sv: "Du är", ph: "[dü är]", de: "Du bist"},
+            {sv: "Han/Hon är", ph: "[han/hon är]", de: "Er/Sie/Es ist"},
+            {sv: "Vi är", ph: "[vee är]", de: "Wir sind"},
+            {sv: "Ni är", ph: "[nee är]", de: "Ihr seid"},
+            {sv: "De är", ph: "[dom är]", de: "Sie sind"},
+            {sv: "Ett hus", ph: "[ett hüüs]", de: "Haus"},
+            {sv: "En trädgård", ph: "[en trayd-goord]", de: "Garten"},
+            {sv: "En bil", ph: "[en beel]", de: "Auto"},
+            {sv: "En hund", ph: "[en hünd]", de: "Hund"},
+            {sv: "En katt", ph: "[en katt]", de: "Katze"},
+            {sv: "En vän", ph: "[en venn]", de: "Freund"},
+            {sv: "En familj", ph: "[en fa-mil-j]", de: "Familie"},
+            {sv: "Ett barn", ph: "[ett baarn]", de: "Kind"},
+            {sv: "Ett jobb", ph: "[ett jobb]", de: "Arbeit"},
+            {sv: "En skola", ph: "[en skoo-la]", de: "Schule"},
+            {sv: "Tid", ph: "[teed]", de: "Zeit"},
+            {sv: "Pengar", ph: "[peng-ar]", de: "Geld"}
+        ],
+        idioms: [
+            {sv: "Ingen ko på isen", ph: "[ing-en koo poo ee-sen]", de: "Keine Kuh auf dem Eis (Keine Gefahr/Keine Eile)"},
+            {sv: "Många bäckar små", ph: "[mong-a bek-kar smoo]", de: "Viele kleine Bäche (Kleinvieh macht auch Mist)"},
+            {sv: "Det är inte min kopp te", ph: "[det är in-te min kopp te]", de: "Das ist nicht mein Ding"},
+            {sv: "Göra en höna av en fjäder", ph: "[jö-ra en hö-na av en fjä-der]", de: "Aus einer Feder eine Henne machen (Aus einer Mücke einen Elefanten machen)"},
+            {sv: "Slå dank", ph: "[sloo dank]", de: "Faulenzen"},
+            {sv: "Snäll som en lamm", ph: "[snell som ett lamm]", de: "Lammfromm"},
+            {sv: "Dra alla över en kam", ph: "[draa al-la ö-ver en kamm]", de: "Alle über einen Kamm scheren"},
+            {sv: "Anfall är bästa försvar", ph: "[an-fall är bes-ta för-svaar]", de: "Angriff ist die beste Verteidigung"},
+            {sv: "Små sår och fattiga vänner...", ph: "[smoo soor ok fat-tee-ga ven-ner]", de: "Man soll nichts unterschätzen"},
+            {sv: "Prata strunt", ph: "[praa-ta strünt]", de: "Quatsch reden"},
+            {sv: "Det är inte fy skam", ph: "[det är in-te fü skamm]", de: "Das ist beachtlich"},
+            {sv: "Efter regn kommer solsken", ph: "[ef-ter reng kom-mer sool-scheen]", de: "Nach dem Regen kommt Sonnenschein"},
+            {sv: "Bättre sent än aldrig", ph: "[bet-tre sent en al-drig]", de: "Besser spät als nie"},
+            {sv: "Även en blind höna...", ph: "[ay-ven en blind hö-na]", de: "Auch ein blindes Huhn findet mal ein Korn"},
+            {sv: "Morgonstund har guld i mun", ph: "[mor-on-stünd har güld ee mün]", de: "Morgenstund hat Gold im Mund"},
+            {sv: "På egen hand", ph: "[poo ay-gen hand]", de: "Auf eigene Faust"},
+            {sv: "Allt är inte guld som glimmar", ph: "[allt är in-te güld som glim-mar]", de: "Nicht alles ist Gold, was glänzt"},
+            {sv: "Sitta i samma båt", ph: "[sit-ta ee sam-ma boot]", de: "Im selben Boot sitzen"},
+            {sv: "Lura någon", ph: "[lüü-ra noo-gon]", de: "Jemanden reinlegen"},
+            {sv: "Gå in i väggen", ph: "[goo in ee veg-gen]", de: "Sich verrannt haben (Burnout)"},
+            {sv: "Ta sig vatten över huvudet", ph: "[taa sey vat-ten ö-ver hüü-vü-det]", de: "Sich übernehmen"},
+            {sv: "Stå på sig", ph: "[stoo poo sey]", de: "Auf etwas beharren"},
+            {sv: "Guds kvarnar maler långsamt", ph: "[güds kvar-nar maa-ler long-samt]", de: "Gottes Mühlen mahlen langsam"},
+            {sv: "Något kom i vägen", ph: "[noo-got kom ee vay-gen]", de: "Etwas ist dazwischengekommen"},
+            {sv: "Tappa koncepterna", ph: "[tap-pa kon-sep-tär-na]", de: "Den Faden verlieren / Durchdrehen"},
+            {sv: "Bli helt mållös", ph: "[blee helt mool-lös]", de: "Völlig verblüfft sein"},
+            {sv: "Få oväntat besök", ph: "[foo oo-ven-tat be-söök]", de: "Unerwarteten Besuch bekommen"},
+            {sv: "Det är helt ofattbart", ph: "[det är helt oo-fat-baart]", de: "Das ist unfassbar"},
+            {sv: "Bita i gräset", ph: "[bee-ta ee gray-set]", de: "Ins Gras beißen (Sterben)"},
+            {sv: "Elda under någons baken", ph: "[el-da ün-der noo-gons baa-ken]", de: "Jemanden anstacheln"}
+        ],
+        a2: [
+            {sv: "Hej", ph: "[hey]", de: "Hallo / Tschüss"},
+            {sv: "Hur mår du?", ph: "[hüür moor dü]", de: "Wie geht es dir?"},
+            {sv: "Jag mår bra", ph: "[jaa moor braa]", de: "Mir geht es gut"},
+            {sv: "Ja", ph: "[jaa]", de: "Ja"},
+            {sv: "Nej", ph: "[ney]", de: "Nein"},
+            {sv: "Snälla / Tack", ph: "[snel-la / tack]", de: "Bitte"},
+            {sv: "Tack", ph: "[tack]", de: "Danke"},
+            {sv: "Varsågod", ph: "[vaar-soo-good]", de: "Gern geschehen"},
+            {sv: "Ursäkta", ph: "[üür-sek-ta]", de: "Entschuldigung"},
+            {sv: "God morgon", ph: "[good mor-on]", de: "Guten Morgen"},
+            {sv: "God dag", ph: "[good daag]", de: "Guten Tag"},
+            {sv: "God kväll", ph: "[good kvell]", de: "Guten Abend"},
+            {sv: "God natt", ph: "[good natt]", de: "Gute Nacht"},
+            {sv: "Hejdå", ph: "[hey-doo]", de: "Auf Wiedersehen"},
+            {sv: "Vad heter du?", ph: "[vaa hay-ter dü]", de: "Wie heißt du?"},
+            {sv: "Trevligt att träffas", ph: "[trev-ligt att tref-fas]", de: "Freut mich"},
+            {sv: "Jag förstår inte", ph: "[jaa för-stoor in-te]", de: "Ich verstehe nicht"},
+            {sv: "Pratar du tyska?", ph: "[praa-tar dü tüs-ka]", de: "Sprichst du Deutsch?"},
+            {sv: "Lite grann", ph: "[lee-te grann]", de: "Ein bisschen"},
+            {sv: "Var är...?", ph: "[vaar är]", de: "Wo ist...?"},
+            {sv: "Hur mycket?", ph: "[hüür mück-e]", de: "Wie viel?"},
+            {sv: "Hjälp!", ph: "[yelp]", de: "Hilfe!"},
+            {sv: "Gott", ph: "[gott]", de: "Lecker"},
+            {sv: "Jag är hungrig", ph: "[jaa är hüng-rig]", de: "Ich habe Hunger"},
+            {sv: "Jag är törstig", ph: "[jaa är törsh-tig]", de: "Ich habe Durst"},
+            {sv: "Imorgon", ph: "[ee-mor-on]", de: "Morgen (Tag)"},
+            {sv: "Idag", ph: "[ee-dag]", de: "Heute"},
+            {sv: "Jag gillar det", ph: "[jaa jil-lar det]", de: "Es gefällt mir"}
+        ],
+        zahlen: [
+            {sv: "Ett", ph: "[ett]", de: "1"}, {sv: "Två", ph: "[tvoo]", de: "2"},
+            {sv: "Tre", ph: "[tree]", de: "3"}, {sv: "Fyra", ph: "[füü-ra]", de: "4"},
+            {sv: "Fem", ph: "[fem]", de: "5"}, {sv: "Sex", ph: "[sex]", de: "6"},
+            {sv: "Sju", ph: "[schüü]", de: "7"}, {sv: "Åtta", ph: "[ot-ta]", de: "8"},
+            {sv: "Nio", ph: "[nee-oo]", de: "9"}, {sv: "Tio", ph: "[tee-oo]", de: "10"},
+            {sv: "Tjugo", ph: "[schüü-go]", de: "20"}, {sv: "Trettio", ph: "[tret-tee]", de: "30"},
+            {sv: "Fyrtio", ph: "[för-tee]", de: "40"}, {sv: "Femtio", ph: "[fem-tee]", de: "50"},
+            {sv: "Sextio", ph: "[sex-tee]", de: "60"}, {sv: "Sjuttio", ph: "[schüt-tee]", de: "70"},
+            {sv: "Åttio", ph: "[ot-tee]", de: "80"}, {sv: "Nittio", ph: "[nit-tee]", de: "90"},
+            {sv: "Hundra", ph: "[hün-dra]", de: "100"}
+        ]
+    };
+
+    let currentCategory = 'basis';
+    let currentIndex = 0;
+
+    function updateCard() {
+        const item = data[currentCategory][currentIndex];
+        document.getElementById('phrase-sv').innerText = item.sv;
+        document.getElementById('phrase-phonetic').innerText = item.ph;
+        document.getElementById('phrase-de').innerText = item.de;
+        document.getElementById('cat-label').innerText = currentCategory.toUpperCase();
+        document.getElementById('counter').innerText = `${currentIndex + 1} / ${data[currentCategory].length}`;
+    }
+
+    function setCategory(cat) {
+        currentCategory = cat;
+        currentIndex = 0;
+        updateCard();
+        speak();
+    }
+
+    function nextCardWithAudio() {
+        currentIndex = (currentIndex + 1) % data[currentCategory].length;
+        updateCard();
+        speak();
+    }
+
+    function prevCard() {
+        currentIndex = (currentIndex - 1 + data[currentCategory].length) % data[currentCategory].length;
+        updateCard();
+        speak();
+    }
+
+    function speak() {
+        const text = data[currentCategory][currentIndex].sv;
+        const msg = new SpeechSynthesisUtterance(text);
+        msg.lang = 'sv-SE';
+        msg.rate = 0.85;
+        window.speechSynthesis.speak(msg);
+    }
+
+    updateCard();
+</script>
+
+</body>
+</html>
